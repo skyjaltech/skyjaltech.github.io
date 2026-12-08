@@ -686,79 +686,159 @@
         items.forEach(function (el) { io.observe(el); });
       } else { items.forEach(function (el) { el.classList.add('in'); }); }
 
-      // RFQ form: submits to Formspree via fetch
-      var form = document.getElementById('rfqForm');
-      var statusEl = document.getElementById('status');
-      var btn = document.getElementById('submitBtn');
+    })();
+  </script>
+
+  <!-- ===================== RFQ FORM SCRIPT =====================
+       Kept in a separate script block so nothing else on the page can break it.
+
+       OPTIONAL — automatic "thank you" email to the person who submitted:
+       1. Create a free account at https://www.emailjs.com
+       2. Email Services -> Add Service -> connect your Gmail (jalpan.ajp@gmail.com)
+       3. Email Templates -> Create Template. Set "To Email" to {{to_email}} and
+          "Reply To" to jalpan.ajp@gmail.com. Use the variables listed below in the message.
+       4. Account -> copy your Public Key. Paste the three values below.
+       Until all three are filled in, the page works normally and simply skips the auto-reply.
+       Template variables available: {{to_name}} {{to_email}} {{company}} {{category}} {{volume}} {{details}}
+  ============================================================== -->
+  <script>
+    var AUTO_REPLY = {
+      publicKey:  'YOUR_EMAILJS_PUBLIC_KEY',
+      serviceId:  'YOUR_EMAILJS_SERVICE_ID',
+      templateId: 'YOUR_EMAILJS_TEMPLATE_ID'
+    };
+
+    (function () {
+      var FORMSPREE_URL = 'https://formspree.io/f/xeakodye';
       var EMAIL = 'jalpan.ajp@gmail.com';
+      var BTN_LABEL = 'Submit RFQ';
 
-      function show(msg, ok) { statusEl.className = 'status ' + (ok ? 'ok' : 'bad'); statusEl.textContent = msg; }
-
-      function validate() {
-        var valid = true, first = null;
-        form.querySelectorAll('input[required], textarea[required], select[required]').forEach(function (el) {
-          var ok = el.value.trim() !== '' && el.checkValidity();
-          el.closest('.field').classList.toggle('invalid', !ok);
-          if (!ok) { valid = false; if (!first) first = el; }
-        });
-        if (first) first.focus();
-        return valid;
-      }
-      form.querySelectorAll('input, textarea, select').forEach(function (el) {
-        el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function () { var f = el.closest('.field'); if (f) f.classList.remove('invalid'); });
-      });
-
+      var form = document.getElementById('rfqForm');
+      if (!form) return;
+      var btn = document.getElementById('submitBtn');
+      var statusEl = document.getElementById('status');
       var formArea = document.getElementById('formArea');
       var success = document.getElementById('successPanel');
       var anotherBtn = document.getElementById('anotherBtn');
-      var BTN_LABEL = 'Submit RFQ';
+      var sending = false;
+
+      var autoReplyOn = AUTO_REPLY.publicKey.indexOf('YOUR_') !== 0 &&
+                        AUTO_REPLY.serviceId.indexOf('YOUR_') !== 0 &&
+                        AUTO_REPLY.templateId.indexOf('YOUR_') !== 0;
+
+      // Load the EmailJS library only if the auto-reply is configured
+      if (autoReplyOn) {
+        var sdk = document.createElement('script');
+        sdk.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+        sdk.onload = function () { try { window.emailjs.init({ publicKey: AUTO_REPLY.publicKey }); } catch (e) {} };
+        document.head.appendChild(sdk);
+      }
+
+      function fieldOf(el) {
+        var n = el;
+        while (n && !(n.classList && n.classList.contains('field'))) n = n.parentNode;
+        return n;
+      }
+
+      function validate() {
+        var els = form.querySelectorAll('input[required], textarea[required], select[required]');
+        var valid = true, first = null;
+        for (var i = 0; i < els.length; i++) {
+          var el = els[i];
+          var ok = el.value.replace(/^\s+|\s+$/g, '') !== '' && el.checkValidity();
+          var f = fieldOf(el);
+          if (f) { if (ok) f.classList.remove('invalid'); else f.classList.add('invalid'); }
+          if (!ok) { valid = false; if (!first) first = el; }
+        }
+        if (first) first.focus();
+        return valid;
+      }
+
+      var all = form.querySelectorAll('input, textarea, select');
+      for (var j = 0; j < all.length; j++) {
+        (function (el) {
+          var clear = function () { var f = fieldOf(el); if (f) f.classList.remove('invalid'); };
+          el.addEventListener('input', clear);
+          el.addEventListener('change', clear);
+        })(all[j]);
+      }
 
       function setSending(on) {
+        sending = on;
         btn.disabled = on;
         btn.textContent = on ? 'Sending...' : BTN_LABEL;
-        btn.setAttribute('aria-busy', on ? 'true' : 'false');
+      }
+
+      function scrollTo(el) {
+        try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { el.scrollIntoView(); }
       }
 
       function showSuccess() {
-        form.reset();
         formArea.hidden = true;
+        formArea.style.display = 'none';
         success.hidden = false;
-        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        success.focus({ preventScroll: true });
+        success.style.display = 'block';
+        scrollTo(success);
+        try { success.focus({ preventScroll: true }); } catch (e) {}
       }
 
       function showError() {
         statusEl.className = 'status bad';
-        statusEl.innerHTML = 'Sorry, we couldn\u2019t send your request. Please email us directly at ' +
+        statusEl.innerHTML = 'Sorry, we couldn&rsquo;t send your request. Please email us directly at ' +
           '<a href="mailto:' + EMAIL + '?subject=RFQ%20Request" style="color:inherit;font-weight:700;text-decoration:underline;">' + EMAIL + '</a>.';
-        statusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        scrollTo(statusEl);
       }
 
-      // Sends the RFQ to Formspree in the background (no page reload, no mailto)
+      function sendAutoReply(d) {
+        if (!autoReplyOn || !window.emailjs) return;
+        try {
+          window.emailjs.send(AUTO_REPLY.serviceId, AUTO_REPLY.templateId, {
+            to_name: d.name, to_email: d.email, company: d.company,
+            category: d.category, volume: d.volume || 'Not specified', details: d.details
+          });
+        } catch (e) { /* auto-reply is best-effort; never blocks the thank-you screen */ }
+      }
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (btn.disabled) return;               // block double-clicks
+        if (sending) return;                       // prevents double submits
         statusEl.className = 'status';
         statusEl.textContent = '';
         if (!validate()) return;
 
+        var data = new FormData(form);
+        var snapshot = {
+          name: form.name.value, email: form.email.value, company: form.company.value,
+          category: form.category.value, volume: form.volume.value, details: form.details.value
+        };
+
         setSending(true);
-        fetch(form.action, {
+        fetch(FORMSPREE_URL, {
           method: 'POST',
-          body: new FormData(form),
+          body: data,
           headers: { 'Accept': 'application/json' }
         })
           .then(function (res) {
-            if (res.ok) { showSuccess(); return; }
-            return res.json().then(function () { throw new Error('Formspree error'); }, function () { throw new Error('Formspree error'); });
+            setSending(false);
+            if (res.ok) {
+              form.reset();
+              showSuccess();
+              sendAutoReply(snapshot);
+            } else {
+              showError();
+            }
           })
-          .catch(function () { showError(); })
-          .finally(function () { setSending(false); });
+          .catch(function () {
+            setSending(false);
+            showError();
+          });
       });
 
       anotherBtn.addEventListener('click', function () {
         success.hidden = true;
+        success.style.display = 'none';
         formArea.hidden = false;
+        formArea.style.display = '';
         document.getElementById('name').focus();
       });
     })();
