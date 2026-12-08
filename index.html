@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyjal Technologies LLC | Precision Industrial Sourcing &amp; Commercial Packaging</title>
+  <meta name="description" content="Skyjal Technologies connects US businesses with vetted, ISO 9001-certified manufacturers across Asia under a Delivered Duty Paid (DDP) model. Fasteners, precision machining, castings, forgings, and commercial packaging." />
+  <meta name="theme-color" content="#006241" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #006241;
+      --green-600: #059669;
+      --green-700: #00513A;
+      --mint: #ECFDF5;
+      --mint-2: #D1FAE5;
+      --ink: #0F172A;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-300: #CBD5E1;
+      --line: #E5E7EB;
+      --bg-soft: #F8FAF9;
+      --white: #FFFFFF;
+      --radius: 18px;
+      --maxw: 1160px;
+      --shadow: 0 1px 2px rgba(15,23,42,.04), 0 12px 32px -12px rgba(15,23,42,.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink); background: var(--white); line-height: 1.6;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--green-600); outline-offset: 3px; border-radius: 6px; }
+    .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { color: var(--ink); letter-spacing: -0.025em; line-height: 1.1; }
+
+    .section { padding: 112px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 64px; }
+    .eyebrow {
+      display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 14px;
+    }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 16px; }
+    .section-head p { font-size: 1.1rem; color: var(--slate-600); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: inherit; font-weight: 600; font-size: .95rem; line-height: 1;
+      padding: 14px 26px; border-radius: 999px; border: 1.5px solid transparent;
+      cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s;
+      white-space: nowrap;
+    }
+    .btn svg { width: 16px; height: 16px; transition: transform .2s; }
+    .btn:hover svg { transform: translateX(3px); }
+    .btn-primary { background: var(--green); color: var(--white); }
+    .btn-primary:hover { background: var(--green-700); transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(0,98,65,.6); }
+    .btn-ghost { background: var(--white); color: var(--green); border-color: var(--green); }
+    .btn-ghost:hover { background: var(--mint); }
+    .btn-lg { padding: 17px 32px; font-size: 1rem; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.85);
+      backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid transparent; transition: border-color .2s;
+    }
+    .nav.scrolled { border-bottom-color: var(--line); }
+    .nav-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--green); color: var(--white);
+      display: grid; place-items: center; font-weight: 800; font-size: 1rem;
+    }
+    .logo .llc { color: var(--slate-500); font-weight: 500; }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a:not(.btn) { font-size: .93rem; font-weight: 500; color: var(--slate-600); transition: color .15s; }
+    .nav-links a:not(.btn):hover { color: var(--green); }
+    .nav-links .btn { padding: 11px 22px; font-size: .9rem; }
+    .hamburger {
+      display: none; width: 44px; height: 44px; border: none; background: transparent; cursor: pointer;
+      border-radius: 12px; align-items: center; justify-content: center;
+    }
+    .hamburger:hover { background: var(--mint); }
+    .hamburger span, .hamburger span::before, .hamburger span::after {
+      display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; position: relative; transition: transform .25s, background .25s;
+    }
+    .hamburger span::before, .hamburger span::after { content: ""; position: absolute; left: 0; }
+    .hamburger span::before { top: -7px; }
+    .hamburger span::after { top: 7px; }
+    .hamburger[aria-expanded="true"] span { background: transparent; }
+    .hamburger[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); }
+    .hamburger[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Hero */
+    .hero {
+      text-align: center; padding: 120px 0 80px; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse 80% 55% at 50% 0%, var(--mint) 0%, rgba(236,253,245,0) 70%), var(--white);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px;
+      background: var(--white); border: 1px solid var(--mint-2); color: var(--green); font-size: .82rem; font-weight: 600;
+      margin-bottom: 28px; box-shadow: 0 1px 2px rgba(0,98,65,.06);
+    }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-600); box-shadow: 0 0 0 4px rgba(5,150,105,.15); }
+    .hero h1 { font-size: clamp(2.5rem, 6.2vw, 4.4rem); font-weight: 800; max-width: 920px; margin: 0 auto 24px; letter-spacing: -0.035em; }
+    .hero h1 .accent { color: var(--green); }
+    .hero .lead { font-size: clamp(1.05rem, 1.8vw, 1.25rem); color: var(--slate-600); max-width: 720px; margin: 0 auto 40px; }
+    .hero-ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+
+    .trust {
+      margin: 80px auto 0; max-width: 980px; display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .trust-item { display: flex; align-items: center; gap: 14px; padding: 24px 22px; text-align: left; }
+    .trust-item + .trust-item { border-left: 1px solid var(--line); }
+    .trust-icon { flex: 0 0 42px; height: 42px; border-radius: 12px; background: var(--mint); display: grid; place-items: center; }
+    .trust-icon svg { width: 21px; height: 21px; }
+    .trust-item strong { display: block; font-size: .95rem; font-weight: 700; line-height: 1.25; }
+    .trust-item span { font-size: .8rem; color: var(--slate-500); }
+
+    /* Icon base */
+    .ico { fill: none; stroke: var(--green); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Capabilities */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 40px 34px;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--mint-2); }
+    .card-icon { width: 56px; height: 56px; border-radius: 16px; background: var(--mint); display: grid; place-items: center; margin-bottom: 26px; }
+    .card-icon svg { width: 28px; height: 28px; }
+    .card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
+    .card p { color: var(--slate-600); font-size: .98rem; margin-bottom: 22px; }
+    .checks { list-style: none; display: grid; gap: 10px; }
+    .checks li { display: flex; align-items: flex-start; gap: 10px; font-size: .93rem; color: var(--ink); }
+    .checks li svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px; }
+
+    /* Products */
+    .bg-soft { background: var(--bg-soft); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .product {
+      background: var(--white); border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden;
+      display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s;
+    }
+    .product:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .product-art {
+      aspect-ratio: 16 / 10; background: linear-gradient(160deg, var(--mint) 0%, var(--mint-2) 100%);
+      display: grid; place-items: center;
+    }
+    .product-art { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
+    .product-art svg { width: 64px; height: 64px; stroke-width: 1.5; }
+    .product-art img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .5s ease;
+    }
+    .product:hover .product-art img { transform: scale(1.05); }
+    .product-body .spec { font-size: .82rem; color: var(--slate-500); margin: -4px 0 14px; }
+
+    /* Standards & materials strip */
+    .standards { padding: 56px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--white); }
+    .std-grid { display: grid; grid-template-columns: auto 1fr; gap: 20px 40px; align-items: center; }
+    .std-label { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); white-space: nowrap; }
+    .std-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .std-chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+      background: var(--mint); border: 1px solid var(--mint-2); color: var(--ink); font-size: .9rem; font-weight: 600;
+    }
+    .std-chip small { font-weight: 500; color: var(--slate-500); font-size: .8rem; }
+    .std-chip.outline { background: var(--white); border-color: var(--line); }
+    .std-divider { grid-column: 1 / -1; height: 1px; background: var(--line); }
+    .product-body { padding: 26px 24px 28px; flex: 1; display: flex; flex-direction: column; }
+    .product-body h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 10px; }
+    .product-body p { font-size: .9rem; color: var(--slate-600); margin-bottom: 18px; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { font-size: .74rem; font-weight: 600; color: var(--green); background: var(--mint); padding: 4px 10px; border-radius: 999px; }
+
+    /* Process */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; }
+    .steps::before {
+      content: ""; position: absolute; top: 32px; left: calc(16.66% + 20px); right: calc(16.66% + 20px);
+      border-top: 2px dashed var(--mint-2); z-index: 0;
+    }
+    .step { text-align: center; position: relative; z-index: 1; padding: 0 12px; }
+    .step-num {
+      width: 64px; height: 64px; border-radius: 50%; background: var(--green); color: var(--white);
+      display: grid; place-items: center; font-size: 1.35rem; font-weight: 800; margin: 0 auto 26px;
+      box-shadow: 0 0 0 8px var(--white), 0 0 0 9px var(--mint-2);
+    }
+    .step h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; }
+    .step p { color: var(--slate-600); font-size: .97rem; max-width: 320px; margin: 0 auto; }
+    .step .note { display: inline-block; margin-top: 14px; font-size: .78rem; font-weight: 600; color: var(--green); background: var(--mint); padding: 5px 12px; border-radius: 999px; }
+    .process-cta { text-align: center; margin-top: 64px; }
+
+    /* RFQ */
+    .rfq-wrap {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 0; border-radius: 28px; overflow: hidden;
+      border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--white);
+    }
+    .rfq-side { background: var(--green); color: var(--white); padding: 56px 48px; display: flex; flex-direction: column; }
+    .rfq-side .eyebrow { color: var(--mint-2); }
+    .rfq-side h2 { color: var(--white); font-size: clamp(1.9rem, 3.4vw, 2.5rem); font-weight: 800; margin-bottom: 16px; }
+    .rfq-side > p { color: rgba(255,255,255,.85); margin-bottom: 36px; }
+    .rfq-points { list-style: none; display: grid; gap: 18px; margin-bottom: 40px; }
+    .rfq-points li { display: flex; gap: 14px; align-items: flex-start; font-size: .95rem; color: rgba(255,255,255,.92); }
+    .rfq-points .ic { flex: 0 0 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,.12); display: grid; place-items: center; }
+    .rfq-points .ic svg { width: 18px; height: 18px; stroke: var(--white); }
+    .rfq-points strong { display: block; color: var(--white); }
+    .rfq-email {
+      margin-top: auto; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.18); font-size: .9rem; color: rgba(255,255,255,.8);
+    }
+    .rfq-email a { display: inline-block; margin-top: 4px; color: var(--white); font-weight: 600; font-size: 1.02rem; border-bottom: 1px solid rgba(255,255,255,.4); word-break: break-all; }
+    .rfq-email a:hover { border-bottom-color: var(--white); }
+
+    .rfq-form { padding: 56px 52px; }
+    .rfq-form h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
+    .rfq-form .sub { color: var(--slate-500); font-size: .92rem; margin-bottom: 30px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .field { margin-bottom: 20px; }
+    .field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 8px; }
+    .field input, .field textarea {
+      width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--white);
+      border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; transition: border-color .15s, box-shadow .15s;
+    }
+    .field textarea { min-height: 150px; resize: vertical; }
+    .field select {
+      width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--white);
+      border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 44px 14px 16px; cursor: pointer;
+      appearance: none; -webkit-appearance: none; transition: border-color .15s, box-shadow .15s;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23006241' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 16px center; background-size: 16px;
+    }
+    .field select:invalid { color: #9CA3AF; }
+    .field select option { color: var(--ink); }
+    .field select:hover { border-color: var(--slate-300); }
+    .field select:focus { outline: none; border-color: var(--green-600); box-shadow: 0 0 0 4px rgba(5,150,105,.15); }
+    .field.invalid select { border-color: #DC2626; }
+    .field .hint { display: flex; gap: 8px; align-items: flex-start; font-size: .82rem; color: var(--slate-500); margin-top: 8px; }
+    .field .hint svg { flex: 0 0 15px; width: 15px; height: 15px; margin-top: 2px; }
+    .field label .opt { font-weight: 500; color: var(--slate-500); }
+    .expect { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: .88rem; font-weight: 600; color: var(--green); margin-top: 14px; }
+    .expect svg { width: 16px; height: 16px; }
+    .field input:hover, .field textarea:hover { border-color: var(--slate-300); }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--green-600); box-shadow: 0 0 0 4px rgba(5,150,105,.15); }
+    .field input::placeholder, .field textarea::placeholder { color: #9CA3AF; }
+    .field.invalid input, .field.invalid textarea { border-color: #DC2626; }
+    .field .err { display: none; font-size: .8rem; color: #DC2626; margin-top: 6px; }
+    .field.invalid .err { display: block; }
+    .submit { width: 100%; padding: 18px; font-size: 1.02rem; margin-top: 4px; }
+    .submit[disabled] { opacity: .7; cursor: wait; }
+    .form-note { text-align: center; font-size: .84rem; color: var(--slate-500); margin-top: 16px; }
+    .form-note a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .status { display: none; margin-top: 18px; padding: 14px 16px; border-radius: 12px; font-size: .92rem; font-weight: 500; }
+    .status.ok { display: block; background: var(--mint); color: var(--green); border: 1px solid var(--mint-2); }
+    .status.bad { display: block; background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 40px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+    .footer-meta { font-size: .88rem; color: var(--slate-500); }
+    .footer-meta .sep { margin: 0 10px; color: var(--slate-300); }
+    .footer-meta a:hover { color: var(--green); }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition: none !important; }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .trust { grid-template-columns: repeat(2, 1fr); }
+      .trust-item:nth-child(3) { border-left: none; }
+      .trust-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .rfq-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .std-grid { grid-template-columns: 1fr; gap: 14px; }
+      .std-divider { margin: 8px 0; }
+      .hamburger { display: inline-flex; }
+      .nav-links {
+        position: absolute; top: 72px; left: 0; right: 0; background: var(--white);
+        flex-direction: column; align-items: stretch; gap: 0; padding: 8px 24px 24px;
+        border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -24px rgba(15,23,42,.2);
+        transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s;
+      }
+      .nav-links.open { transform: none; opacity: 1; visibility: visible; }
+      .nav-links a:not(.btn) { padding: 16px 4px; font-size: 1.05rem; color: var(--ink); border-bottom: 1px solid var(--line); }
+      .nav-links .btn { margin-top: 18px; padding: 16px; font-size: 1rem; }
+      .grid-3, .steps { grid-template-columns: 1fr; }
+      .steps { gap: 52px; }
+      .steps::before { display: none; }
+      .section { padding: 84px 0; }
+      .hero { padding: 84px 0 64px; }
+      .trust { margin-top: 56px; }
+      .rfq-side, .rfq-form { padding: 44px 32px; }
+    }
+    @media (max-width: 560px) {
+      .grid-4, .row, .trust { grid-template-columns: 1fr; }
+      .trust-item + .trust-item { border-left: none; border-top: 1px solid var(--line); }
+      .hero-ctas .btn { width: 100%; }
+      .rfq-side, .rfq-form { padding: 36px 24px; }
+      .rfq-wrap { border-radius: 22px; }
+      .logo { font-size: .98rem; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-meta .sep { display: none; }
+      .footer-meta span { display: block; margin: 3px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="Skyjal Technologies LLC — home">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span>Skyjal Technologies <span class="llc">LLC</span></span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#products">Products</a>
+        <a href="#process">Process</a>
+        <a href="#rfq" class="btn btn-primary">Request a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <div class="container">
+        <span class="pill"><span class="dot"></span>US-Managed Sourcing &middot; Asia Manufacturing &middot; DDP Delivered</span>
+        <h1>Precision Industrial Sourcing &amp; <span class="accent">Commercial Packaging.</span></h1>
+        <p class="lead">We connect US businesses with vetted, ISO-certified manufacturers across Asia under a seamless Delivered Duty Paid (DDP) model&mdash;reducing supply chain friction, quality risk, and customs complexity. One landed price. One accountable partner.</p>
+        <div class="hero-ctas">
+          <a href="#rfq" class="btn btn-primary btn-lg">Request an RFQ
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#process" class="btn btn-ghost btn-lg">See How It Works</a>
+        </div>
+
+        <div class="trust" role="list">
+          <div class="trust-item" role="listitem">
+            <div class="trust-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg></div>
+            <div><strong>ISO 9001 Vetted</strong><span>Asia factories</span></div>
+          </div>
+          <div class="trust-item" role="listitem">
+            <div class="trust-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M2 16h13V6H2z"/><path d="M15 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+            <div><strong>Turnkey DDP Model</strong><span>Duties &amp; freight included</span></div>
+          </div>
+          <div class="trust-item" role="listitem">
+            <div class="trust-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11l2 2 4-4"/></svg></div>
+            <div><strong>On-Site QA</strong><span>Pre-shipment inspected</span></div>
+          </div>
+          <div class="trust-item" role="listitem">
+            <div class="trust-icon"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <div><strong>Mutual NDA Protected</strong><span>Your IP stays yours</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CAPABILITIES ===================== -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Core Capabilities</span>
+          <h2>Everything between your drawing and your dock.</h2>
+          <p>We manage sourcing, quality, and logistics end-to-end, so your team gets predictable cost and verified parts without managing overseas vendors.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10l5 3v-3l5 3V6l4 2v13"/><path d="M9 17h1M14 17h1"/></svg></div>
+            <h3>Vetted Asia Supplier Network</h3>
+            <p>Direct access to audited, ISO 9001-certified factories across Asia, matched to your part, material, and volume.</p>
+            <ul class="checks">
+              <li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Industrial fasteners</li>
+              <li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Precision machining</li>
+              <li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Castings &amp; forgings</li>
+              <li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Commercial packaging</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></svg></div>
+            <h3>On-Site QA &amp; Compliance</h3>
+            <p>Independent quality control on the factory floor, so issues are caught before shipment, not at your receiving dock.</p>
+            <ul class="checks">
+              <li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Pre-shipment inspections</li>
+              <li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Dimensional verification</li>
+              <li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Material certs &amp; reports</li>
+              <li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Strict NDA protection</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+            <h3>Turnkey DDP Logistics</h3>
+            <p>We own freight, duties, and customs. You get one all-inclusive landed price and delivery to your door.</p>
+            <ul class="checks">
+              <li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Ocean &amp; air freight</li>
+              <li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>US Customs clearance</li>
+              <li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Duties &amp; tariffs handled</li>
+              <li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Door-to-door delivery</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRODUCT FOCUS ===================== -->
+    <section class="section bg-soft" id="products">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Product Focus</span>
+          <h2>Built to your spec. Delivered to your door.</h2>
+          <p>Build-to-print industrial components and commercial packaging for OEMs, distributors, and manufacturers across the US.</p>
+        </div>
+        <div class="grid-4">
+          <!-- To use your own photos, replace each img src (keep the alt text descriptive). If an image fails to load, the icon behind it shows instead. -->
+          <article class="product reveal">
+            <div class="product-art">
+              <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32 6 50 16 50 34 32 44 14 34 14 16"/><circle cx="32" cy="25" r="7"/><path d="M27 44v14M37 44v14M27 48h10M27 53h10"/></svg>
+              <img src="https://images.unsplash.com/photo-1597423498219-04418210827d?auto=format&fit=crop&w=900&q=80" alt="Assorted steel bolts, nuts and washers" loading="lazy" onerror="this.remove()" />
+            </div>
+            <div class="product-body">
+              <h3>Industrial Fasteners</h3>
+              <p class="spec">Bolts &middot; Nuts &middot; Washers &middot; Studs</p>
+              <p>Bolts, nuts, washers, studs, and cold-forged hardware in carbon, alloy, and stainless steel.</p>
+              <div class="tags"><span>Cold-Forged</span><span>ASTM / DIN</span><span>Custom</span></div>
+            </div>
+          </article>
+          <article class="product reveal">
+            <div class="product-art">
+              <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="7"/><path d="M32 6v7M32 51v7M6 32h7M51 32h7M13.6 13.6l5 5M45.4 45.4l5 5M13.6 50.4l5-5M45.4 18.6l5-5"/></svg>
+              <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80" alt="CNC machine cutting a precision metal component" loading="lazy" onerror="this.remove()" />
+            </div>
+            <div class="product-body">
+              <h3>Precision Machined Components</h3>
+              <p class="spec">CNC Turned &middot; Milled &middot; Shafts &middot; Bushings</p>
+              <p>CNC turned and milled parts, shafts, and bushings held to tight tolerances, from prototype to production.</p>
+              <div class="tags"><span>CNC</span><span>Build-to-Print</span><span>Tight Tolerance</span></div>
+            </div>
+          </article>
+          <article class="product reveal">
+            <div class="product-art">
+              <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 44h44l-6-18H16z"/><path d="M16 26l4-12h24l4 12"/><path d="M24 14V8h16v6"/><path d="M10 44v8h44v-8"/></svg>
+              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80" alt="Molten metal being poured in a foundry for casting" loading="lazy" onerror="this.remove()" />
+            </div>
+            <div class="product-body">
+              <h3>Castings &amp; Forgings</h3>
+              <p class="spec">Investment &middot; Sand &middot; Closed-Die</p>
+              <p>Investment castings, sand castings, and closed-die forgings in ferrous and non-ferrous alloys.</p>
+              <div class="tags"><span>Ferrous</span><span>Non-Ferrous</span><span>Machined Finish</span></div>
+            </div>
+          </article>
+          <article class="product reveal">
+            <div class="product-art">
+              <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8l22 11v26L32 56 10 45V19z"/><path d="M10 19l22 11 22-11M32 30v26M21 13.5l22 11"/></svg>
+              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Stacked corrugated cardboard cartons in a warehouse" loading="lazy" onerror="this.remove()" />
+            </div>
+            <div class="product-body">
+              <h3>Commercial Packaging</h3>
+              <p class="spec">Cartons &middot; Polybags &middot; Stretch Film &middot; Mailers</p>
+              <p>Corrugated cartons, industrial polybags, stretch film, and custom-printed mailers built to spec.</p>
+              <div class="tags"><span>Corrugated</span><span>Printed</span><span>Private Label</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STANDARDS & MATERIALS ===================== -->
+    <section class="standards" aria-label="Supported standards and materials">
+      <div class="container std-grid reveal">
+        <span class="std-label">Standards</span>
+        <div class="std-chips">
+          <span class="std-chip">ASTM</span>
+          <span class="std-chip">DIN</span>
+          <span class="std-chip">ISO</span>
+        </div>
+        <div class="std-divider"></div>
+        <span class="std-label">Materials</span>
+        <div class="std-chips">
+          <span class="std-chip outline">Stainless Steel <small>304 / 316</small></span>
+          <span class="std-chip outline">Carbon &amp; Alloy Steel</span>
+          <span class="std-chip outline">Aluminum</span>
+          <span class="std-chip outline">Brass</span>
+          <span class="std-chip outline">Industrial Corrugated / Kraft</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROCESS ===================== -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How It Works</span>
+          <h2>Three simple steps.</h2>
+          <p>A transparent process built for procurement and engineering teams who need predictability.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">1</div>
+            <h3>Share Your Specs / RFQ</h3>
+            <p>Send drawings, materials, tolerances, and quantities. We review and return a clear quote.</p>
+            <span class="note">Under mutual NDA</span>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">2</div>
+            <h3>Factory Matching &amp; Pre-Shipment QA</h3>
+            <p>We match you with the right ISO 9001 factory, then inspect and verify parts on-site before they ship.</p>
+            <span class="note">Inspection reports shared</span>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">3</div>
+            <h3>Freight, US Customs &amp; DDP Delivery</h3>
+            <p>We handle ocean or air freight, US Customs clearance, and duties, then deliver straight to your door.</p>
+            <span class="note">One landed price</span>
+          </div>
+        </div>
+        <div class="process-cta reveal">
+          <a href="#rfq" class="btn btn-primary btn-lg">Start Step 1 — Request an RFQ
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RFQ / CONTACT ===================== -->
+    <section class="section bg-soft" id="rfq">
+      <div class="container">
+        <div class="rfq-wrap reveal">
+          <aside class="rfq-side">
+            <span class="eyebrow">Request a Quote</span>
+            <h2>Let's source your next project.</h2>
+            <p>Tell us what you need. Our procurement team will review your requirements and reply with next steps.</p>
+            <ul class="rfq-points">
+              <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><strong>Confidential</strong>Specs handled under mutual NDA.</div></li>
+              <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><strong>Fast response</strong>Quotes typically returned within 24&ndash;48 business hours.</div></li>
+              <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><strong>US-based</strong>Headquartered in New Jersey, USA.</div></li>
+            </ul>
+            <div class="rfq-email">
+              Prefer email? Reach our procurement team directly:<br />
+              <a href="mailto:jalpan.ajp@gmail.com?subject=RFQ%20Request">jalpan.ajp@gmail.com</a>
+            </div>
+          </aside>
+
+          <div class="rfq-form">
+            <h3>Request for Quotation</h3>
+            <p class="sub">Takes about a minute. Fields marked optional can be left blank.</p>
+
+            <!-- Replace YOUR_FORM_ID with your Formspree form ID. Until then, the form falls back to email. -->
+            <form id="rfqForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+              <input type="hidden" name="_subject" value="New RFQ — Skyjal Technologies Website" />
+              <div class="hp" aria-hidden="true"><label for="_gotcha">Leave blank</label><input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input type="text" id="name" name="name" placeholder="Jane Smith" autocomplete="name" required />
+                  <span class="err">Please enter your name.</span>
+                </div>
+                <div class="field">
+                  <label for="company">Company Name</label>
+                  <input type="text" id="company" name="company" placeholder="Acme Manufacturing" autocomplete="organization" required />
+                  <span class="err">Please enter your company.</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="email">Work Email</label>
+                <input type="email" id="email" name="email" placeholder="jane@company.com" autocomplete="email" required />
+                <span class="err">Please enter a valid work email.</span>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="category">Product Category</label>
+                  <select id="category" name="category" required>
+                    <option value="" disabled selected>Select a category</option>
+                    <option>Industrial Fasteners</option>
+                    <option>Precision Machining</option>
+                    <option>Castings &amp; Forgings</option>
+                    <option>Commercial Packaging</option>
+                    <option>Other</option>
+                  </select>
+                  <span class="err">Please choose a category.</span>
+                </div>
+                <div class="field">
+                  <label for="volume">Estimated Volume / MOQ <span class="opt">(optional)</span></label>
+                  <input type="text" id="volume" name="volume" placeholder="e.g. 10,000 pcs / quarter" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="details">Project Details / Specs</label>
+                <textarea id="details" name="details" placeholder="Part description, material/grade, dimensions &amp; tolerances, finish/coating, target delivery date, and destination ZIP." required></textarea>
+                <span class="err">Please share a few project details.</span>
+                <span class="hint"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>No drawings needed yet. CAD/PDF drawings can be shared securely once a mutual NDA is signed.</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary submit" id="submitBtn">Submit RFQ</button>
+              <p class="expect"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Quotes typically returned within 24&ndash;48 business hours.</p>
+              <p class="form-note">Or email us at <a href="mailto:jalpan.ajp@gmail.com?subject=RFQ%20Request">jalpan.ajp@gmail.com</a></p>
+              <div class="status" id="status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="container footer-inner">
+      <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true">S</span><span>Skyjal Technologies <span class="llc">LLC</span></span></a>
+      <div class="footer-meta">
+        <span>Copyright &copy; 2026 Skyjal Technologies LLC</span><span class="sep">|</span>
+        <span>New Jersey, USA</span><span class="sep">|</span>
+        <span><a href="mailto:jalpan.ajp@gmail.com">jalpan.ajp@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Sticky nav border on scroll
+      var nav = document.getElementById('nav');
+      var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+      // Mobile menu
+      var burger = document.getElementById('hamburger');
+      var links = document.getElementById('navLinks');
+      function setMenu(open) {
+        links.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', open);
+        burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      burger.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
+      links.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+      window.addEventListener('resize', function () { if (window.innerWidth > 860) setMenu(false); });
+
+      // Reveal on scroll
+      var items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+        }, { threshold: 0.12 });
+        items.forEach(function (el) { io.observe(el); });
+      } else { items.forEach(function (el) { el.classList.add('in'); }); }
+
+      // RFQ form: Formspree via fetch, mailto fallback
+      var form = document.getElementById('rfqForm');
+      var statusEl = document.getElementById('status');
+      var btn = document.getElementById('submitBtn');
+      var EMAIL = 'jalpan.ajp@gmail.com';
+
+      function show(msg, ok) { statusEl.className = 'status ' + (ok ? 'ok' : 'bad'); statusEl.textContent = msg; }
+
+      function validate() {
+        var valid = true, first = null;
+        form.querySelectorAll('input[required], textarea[required], select[required]').forEach(function (el) {
+          var ok = el.value.trim() !== '' && el.checkValidity();
+          el.closest('.field').classList.toggle('invalid', !ok);
+          if (!ok) { valid = false; if (!first) first = el; }
+        });
+        if (first) first.focus();
+        return valid;
+      }
+      form.querySelectorAll('input, textarea, select').forEach(function (el) {
+        el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function () { var f = el.closest('.field'); if (f) f.classList.remove('invalid'); });
+      });
+
+      function mailtoFallback(d) {
+        var body = 'Name: ' + d.get('name') + '\nCompany: ' + d.get('company') + '\nEmail: ' + d.get('email') +
+                   '\nProduct Category: ' + d.get('category') + '\nEstimated Volume / MOQ: ' + (d.get('volume') || 'Not specified') +
+                   '\n\nProject Details / Specs:\n' + d.get('details');
+        window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('RFQ Request — ' + d.get('company')) +
+                               '&body=' + encodeURIComponent(body);
+        show('Opening your email app to send this RFQ to ' + EMAIL + '.', true);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        statusEl.className = 'status';
+        if (!validate()) return;
+        var data = new FormData(form);
+
+        if (form.getAttribute('action').indexOf('YOUR_FORM_ID') !== -1) { mailtoFallback(data); return; }
+
+        btn.disabled = true; btn.textContent = 'Sending…';
+        fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+          .then(function (res) {
+            if (!res.ok) throw new Error('fail');
+            form.reset();
+            show('Thank you — your RFQ has been received. Quotes are typically returned within 24–48 business hours.', true);
+          })
+          .catch(function () { show('Something went wrong. Please email ' + EMAIL + ' directly.', false); })
+          .finally(function () { btn.disabled = false; btn.textContent = 'Submit RFQ'; });
+      });
+    })();
+  </script>
+</body>
+</html>
